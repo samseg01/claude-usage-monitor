@@ -1,0 +1,4 @@
+[toolchain]
+# Usamos o toolchain GNU/MinGW (self-contained) para nao depender do
+# Visual Studio C++ Build Tools (MSVC).
+channel = "stable-x86_64-pc-windows-gnu"

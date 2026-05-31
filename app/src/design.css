@@ -1,0 +1,92 @@
+/* design.css — sistema visual do widget (portado do mockup "Bandeja").
+   Tema claro estilo Windows 11 / Fluent. Janela frameless + transparente. */
+:root {
+  --ink: #1c1d21;
+  --ink-2: #6b6e76;
+  --hair: rgba(15, 17, 21, 0.10);
+  --track: #e7e8ec;
+  --fill: #2b2d31;
+  --alert: #d92d20;
+  --surface: #ffffff;
+  --font: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI",
+    system-ui, -apple-system, "Helvetica Neue", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; }
+body {
+  /* janela OPACA (sem transparência → sem moldura preta). Card preenche tudo. */
+  background: var(--surface);
+  font-family: var(--font);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* o flyout preenche a janela inteira (borda fina pra separar do fundo) */
+.flyout {
+  height: 100%;
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  padding: 14px 16px;
+  animation: rise 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.flyout-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.flyout-title { font-size: 13.5px; font-weight: 640; }
+.flyout-sub { font-size: 11.5px; color: var(--ink-2); }
+
+.alert-tag {
+  margin-left: auto;
+  font-size: 10.5px; font-weight: 650; color: var(--alert);
+  background: rgba(217, 45, 32, 0.10);
+  padding: 3px 7px; border-radius: 6px;
+}
+
+.btn-refresh {
+  margin-left: auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px;
+  border: 1px solid var(--hair); background: var(--surface);
+  border-radius: 7px; cursor: pointer; color: var(--ink-2);
+  transition: background 0.15s;
+}
+.btn-refresh:hover { background: #f6f7f9; }
+.btn-refresh:disabled { opacity: 0.5; cursor: default; }
+.btn-refresh.spin svg { animation: spin 0.8s linear infinite; }
+
+.divider { height: 1px; background: var(--hair); margin: 2px 0; }
+
+/* uma janela de uso (5h / 7d) */
+.win { padding: 8px 0; }
+.win-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 7px; }
+.win-label { font-size: 12.5px; color: var(--ink-2); font-weight: 550; }
+.win-pct { font-size: 22px; font-weight: 680; font-variant-numeric: tabular-nums; }
+
+.bar { width: 100%; height: 7px; background: var(--track); border-radius: 7px; overflow: hidden; }
+.bar > span {
+  display: block; height: 100%; border-radius: 7px;
+  transition: width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.25s ease;
+}
+
+.reset-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11.5px; color: var(--ink-2);
+  margin-top: 7px; font-variant-numeric: tabular-nums;
+}
+
+.foot {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 11px; color: #9a9da4;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }

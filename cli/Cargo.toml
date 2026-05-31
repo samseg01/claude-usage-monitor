@@ -1,0 +1,14 @@
+[package]
+name = "claude-usage-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CLI fino sobre claude-usage-core: imprime o uso da assinatura como JSON (reuso por qualquer linguagem)."
+
+[[bin]]
+name = "claude-usage"
+path = "src/main.rs"
+
+[dependencies]
+claude-usage-core = { path = "../core" }
+serde_json = { workspace = true }

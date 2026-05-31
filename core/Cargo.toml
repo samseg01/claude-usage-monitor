@@ -1,0 +1,24 @@
+[package]
+name = "claude-usage-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Nucleo reutilizavel: le credenciais do Claude Code, renova o token OAuth e consulta o uso da assinatura."
+
+[lib]
+name = "claude_usage_core"
+path = "src/lib.rs"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+# native-tls -> usa SChannel no Windows (sem OpenSSL, sem compilador C)
+reqwest = { version = "0.12", features = ["blocking", "json"] }
+dirs = "5"
+thiserror = "1"
+# credencial propria (Model B): cofre do SO + login OAuth PKCE
+keyring = { version = "3", features = ["windows-native", "apple-native", "sync-secret-service"] }
+open = "5"
+base64 = "0.22"
+sha2 = "0.10"
+getrandom = "0.2"
